@@ -429,3 +429,13 @@ sudo systemctl daemon-reload && sudo systemctl enable vohive-forwarder && sudo s
 ### 2. 生产环境安全建议
 
 由于当前版本 Web 前端鉴权仅支持明文存储 ，**严禁将 QEMU 映射出的 7575 端口直接通过 frp、DDNS 或公网 IP 暴露至不安全的公网环境**。如需执行跨网络远程查看，请务必在宿主机前端挂载带外部 Auth 加密的反向代理（如 Nginx），或通过建立异地组网私有通道（如 Tailscale、WireGuard）进行安全的局域网内回源访问。
+
+
+---
+
+## 鸣谢与参考资料
+
+本方案在搭建与测试过程中，核心思路及技术细节主要参考了以下开源项目与视频教程，特此鸣谢：
+
+* **开源项目：** [wlzh/dji-4g-vohive-mac](https://github.com/wlzh/dji-4g-vohive-mac) —— 提供了大疆4G模块在 macOS 环境下部署 VoHive 的核心技术方案。
+* **视频教程：** [YouTube 实操教程](https://www.youtube.com/watch?v=PZRkoggXFco) —— 详细演示了 QEMU 虚拟机硬件直通与模块身份改写的完整流程。
